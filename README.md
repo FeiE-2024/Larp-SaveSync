@@ -352,11 +352,9 @@ powershell -NoProfile -STA -ExecutionPolicy Bypass -File .\src\SaveSync.ps1
 | `src/KeyMap.ps1` | 键位核心：手柄键名 ↔ 语义动作名双向表、ini 读写、`.gtakeys` 导入导出 |
 | `src/SavePack.ps1` | 存档包 `.gtasaves` 打包与解包、**体检 `Get-SaveHealth` 与修复 `Repair-SaveBox`** |
 | `src/SavePackScan.ps1` | 读取 `.gtasaves` 内的对象清单，用于导入前版本比对 |
-| `src/gui.xaml.ps1` | WPF 界面（白色现代简约主题） |
+| `src/gui.xaml.ps1` | WPF 界面（苹果白主题、自绘分段控件与表格模板） |
 | `src/gui.logic.ps1` | 界面事件绑定 |
-| `build/assemble.ps1` | 把 6 个模块内联成单文件 `build\SaveSync.ps1`（本地构建用，未入库） |
-| `build/make-exe.ps1` | 用 [PS2EXE](https://www.powershellgallery.com/packages/ps2exe) 打包成 exe（本地构建用，未入库） |
-| `build/make-release.ps1` | 生成 `dist\SaveSync-v*-win-x64.zip` 与 `SHA256SUMS.txt` |
+| `build/make-release.ps1` | 生成 `dist\SaveSync-v*-win-x64.zip` 与 `SHA256SUMS.txt`，并回写 README 里的 exe 尺寸 |
 | `tests/SaveSync_Test.ps1` | 端到端测试（造假目录，19 项断言：选源 / 备份 / 回滚 / 落位 / 修复 / 目录识别） |
 
 ### 自己编 exe
