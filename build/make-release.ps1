@@ -1,6 +1,6 @@
 param(
     [string]$Root,
-    [string]$Version = '2.0.0',
+    [string]$Version = '2.0.1',
     [string]$Exe
 )
 $ErrorActionPreference = 'Stop'
@@ -41,5 +41,15 @@ Write-Output ("发布包 {0}  {1:N0} 字节" -f $f.Name, $f.Length)
 $h = (Get-FileHash $zip -Algorithm SHA256).Hash
 Write-Output ('SHA256 ' + $h)
 Set-Content (Join-Path $dist 'SHA256SUMS.txt') ("$h  $name.zip") -Encoding ASCII
+if (-not $ExeBytes) { $ExeBytes = (Get-Item $Exe).Length }
+Write-Output ('EXEBYTES ' + $ExeBytes)
+
+# 同步 README 里的两处尺寸：下载节「SaveSync.exe（N B）」与 zip 大小占位
+$readme = Join-Path $Root 'README.md'
+if (Test-Path $readme) {
+    $rd = [IO.File]::ReadAllText($readme, [Text.Encoding]::UTF8)
+    $new0 = [regex]::Replace($rd, '`SaveSync\.exe`（[\d,]+ B）', "``SaveSync.exe``（$('{0:N0}' -f $ExeBytes) B）")
+    if ($new0 -ne $rd) { [IO.File]::WriteAllText($readme, $new0, (New-Object Text.UTF8Encoding($false))); Write-Output 'README exe 尺寸已更新' }
+}
 Write-Output '--- dist ---'
 Get-ChildItem $dist | ForEach-Object { "{0,12}  {1}" -f $_.Length, $_.Name }

@@ -590,12 +590,19 @@ function Format-Versions($map) {
 # 被 tests\SaveSync_Test.ps1 整段截取后 dot-source 时：没有 dot-source 行，
 # 模块已由测试脚本自己加载，所以这里用什么值都不影响。
 $__modRoot = $PSScriptRoot
-if (-not $__modRoot) { $__modRoot = Split-Path -Parent $MyInvocation.MyCommand.Path }
-if ($__modRoot) {
-    foreach ($__m in @('KeyMap.ps1', 'SavePack.ps1', 'SavePackScan.ps1')) {
-        $__p = Join-Path $__modRoot $__m
-        if (Test-Path -LiteralPath $__p) { . $__p }
+if (-not $__modRoot) {
+    # PS2EXE / runspace 宿主下 $PSScriptRoot 和 $MyInvocation.MyCommand.Path 都是空的，
+    # 必须先判空再调 Split-Path —— Split-Path -Parent $null 会抛异常，把整块模块加载炸掉。
+    $__selfPath = $null
+    try { $__selfPath = $MyInvocation.MyCommand.Path } catch { }
+    if ($__selfPath) {
+        try { $__modRoot = Split-Path -Parent $__selfPath } catch { $__modRoot = $null }
     }
+}
+foreach ($__m in @('KeyMap.ps1', 'SavePack.ps1', 'SavePackScan.ps1')) {
+    if (-not $__modRoot) { break }
+    $__p = Join-Path $__modRoot $__m
+    if (Test-Path -LiteralPath $__p) { . $__p }
 }
 
 # ============================================================================

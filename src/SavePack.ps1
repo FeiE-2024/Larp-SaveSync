@@ -209,9 +209,14 @@ function Get-SaveHealth([string]$dir) {
         [void]$issues.Add("saves 里混着文件「$($f.Name)」")
     }
     if ($info.Containers -eq 0) {
-        [void]$issues.Add('saves 里没有任何容器目录（0009000000000001）')
-        $info.Issues = @($issues)
-        return $info
+        # 平铺在 saves 根上的对象不算「没有存档」，Repair-SaveBox 会把它嵌进容器
+        $flat = @($info.Junk | Where-Object { $_ -match '^[^\\]+~[0-9A-Fa-f]{8,}$' })
+        if ($flat.Count -eq 0) {
+            [void]$issues.Add('saves 里没有任何容器目录（0009000000000001）')
+            $info.Issues = @($issues)
+            return $info
+        }
+        [void]$issues.Add("saves 里没有容器目录，$($flat.Count) 个存档对象平铺在根上 —— 游戏找不到它们，点「修复保存存档」自动嵌入容器")
     }
 
     # --- 2) 逐对象检查 ---
@@ -223,15 +228,19 @@ function Get-SaveHealth([string]$dir) {
         $vers = @(Get-ChildItem -LiteralPath $objDir.FullName -Directory -ErrorAction SilentlyContinue |
                   Where-Object { $_.Name -match '^v(\d+)$' })
         $seenObj[$objDir.FullName] = $true
+        # 平铺在 saves 根上的对象：位置错，但内容可以正常体检（Repair-SaveBox 会把它嵌进容器）
+        $flatHint = $false
+        if ($objDir.Parent -and $objDir.Parent.FullName.TrimEnd('\') -eq $saves.TrimEnd('\')) { $flatHint = $true }
+        $tag = $(if ($flatHint) { '（平铺在 saves 根上，需嵌进容器）' } else { '' })
         if ($vers.Count -eq 0) {
             $info.Broken += $rel
-            [void]$issues.Add("「$($objDir.Name)」下一个 vN 都没有")
+            [void]$issues.Add("「$($objDir.Name)」下一个 vN 都没有$tag")
             continue
         }
         if ($vers.Count -gt 1) {
             $names = ($vers | Sort-Object { [int]$_.Name.Substring(1) } | ForEach-Object { $_.Name }) -join ', '
             $info.Multi += "$($objDir.Name)（$names）"
-            [void]$issues.Add("「$($objDir.Name)」同时存在 $($vers.Count) 个版本（$names）—— 游戏会当成没有完整的提交版本")
+            [void]$issues.Add("「$($objDir.Name)」同时存在 $($vers.Count) 个版本（$names）—— 游戏会当成没有完整的提交版本$tag")
         }
         foreach ($v in $vers) {
             $info.Versions++
@@ -313,7 +322,12 @@ function Repair-SaveBox([string]$dir) {
     }
 
     # --- 1) 搬走 saves 里的杂物 ---
-    foreach ($nm in $before.Junk) {
+    # <名字>~<hash> 不是「杂物」，而是存档对象被平铺在了 saves 根上（游戏只认 saves\<16位容器ID>\<对象~hash>）。
+    # 这类目录要嵌进唯一的容器 ID 目录里，绝不能搬走 —— 搬走就等于把玩家的全部存档搬没了。
+    $objRe = '^[^\\]+~[0-9A-Fa-f]{8,}$'
+    $flatObjs = @($before.Junk | Where-Object { $_ -match $objRe })
+    $realJunk = @($before.Junk | Where-Object { $_ -notmatch $objRe })
+    foreach ($nm in $realJunk) {
         $src = Join-Path $saves $nm
         if (-not (Test-Path -LiteralPath $src)) { continue }
         $dst = Join-Path $parent ("saves.junk-$stamp-" + $nm)
@@ -321,6 +335,37 @@ function Repair-SaveBox([string]$dir) {
         while (Test-Path -LiteralPath $dst) { $dst = Join-Path $parent ("saves.junk-$stamp-$k-" + $nm); $k++ }
         Move-Item -LiteralPath $src -Destination $dst -Force
         [void]$actions.Add("搬出杂物 → $(Split-Path $dst -Leaf)")
+    }
+    # 平铺对象：选一个容器 ID（优先已有的合法容器，其次全 0 容器），把对象目录移进去
+    if ($flatObjs.Count -gt 0) {
+        $cont = @(Get-ChildItem -LiteralPath $saves -Force -Directory -ErrorAction SilentlyContinue |
+                  Where-Object { $_.Name -match '^[0-9A-Fa-f]{16}$' } |
+                  Sort-Object { $_.Name } | Select-Object -First 1)
+        if ($cont.Count -eq 0) {
+            $cid = '0009000000000001'
+            $cdir = Join-Path $saves $cid
+            New-Item -ItemType Directory -Path $cdir -Force | Out-Null
+            [void]$actions.Add("新建容器目录 $cid")
+        } else {
+            $cdir = $cont[0].FullName
+        }
+        foreach ($nm in $flatObjs) {
+            $src = Join-Path $saves $nm
+            if (-not (Test-Path -LiteralPath $src)) { continue }
+            $dst = Join-Path $cdir $nm
+            if (Test-Path -LiteralPath $dst) {
+                # 容器里已有同名对象：只把源里缺的 vN 补进去
+                foreach ($v in @(Get-ChildItem -LiteralPath $src -Directory -ErrorAction SilentlyContinue)) {
+                    $vt = Join-Path $dst $v.Name
+                    if (-not (Test-Path -LiteralPath $vt)) { Move-Item -LiteralPath $v.FullName -Destination $vt -Force }
+                }
+                Remove-Item -LiteralPath $src -Recurse -Force -ErrorAction SilentlyContinue
+                [void]$actions.Add("$nm：并入容器 $(Split-Path $cdir -Leaf)（已有同名对象，只补缺版本）")
+            } else {
+                Move-Item -LiteralPath $src -Destination $dst -Force
+                [void]$actions.Add("$nm：嵌进容器 $(Split-Path $cdir -Leaf)")
+            }
+        }
     }
 
     # --- 2) 同一对象只留最高版 ---

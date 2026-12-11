@@ -18,8 +18,46 @@
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D4">
   <img alt="runtime" src="https://img.shields.io/badge/runtime-PowerShell%205.1%2B-5391FE">
   <img alt="license" src="https://img.shields.io/badge/license-SNCL--1.0-orange">
-  <img alt="version" src="https://img.shields.io/badge/version-v2.0.0-brightgreen">
+  <img alt="version" src="https://img.shields.io/badge/version-v2.0.1-brightgreen">
 </p>
+
+---
+
+## 最近更新
+
+### v2.0.1 —— 界面重做为主体型
+
+> 只动界面，同步 / 体检 / 键位逻辑一行没改；存档数据格式完全向后兼容，v2.0.0 用户直接覆盖 exe 即可。
+
+**外观**
+
+- 整体改成**苹果式纯白 + 浅灰面板**：窗口底色 `#F5F5F7`，顶栏与状态栏纯白分隔，主色由近黑换成苹果蓝 `#0071E3`
+- 按钮改为圆角 8px 的描边胶囊，主操作（「同步」「修复保存存档」）为实心蓝，悬停 / 按下有明确反馈
+- 标签页改为**分段控件（segmented control）**：三个标签装在一只灰色药丸里，选中项白底浮起
+- 三个页面的内容全部收进一张**白色圆角 12px 大卡片**，页面留白统一，不再出现"灰白方块 / 内容贴边"
+- 输入框与下拉框圆角 9px、聚焦时描边变蓝；滚动条改为 10px 细窄滑块，去掉了系统灰色箭头
+- 表格行高 32、表头字号收紧、选中行改为浅蓝底 `#EAF3FE`
+
+**可用性**
+
+- 修掉**表格里单选 / 勾选框被裁掉下半截**的老毛病：不再依赖系统 Aero 缺省模板（最小 21×21，在 32px 行里必被 DataGridCell 裁切），改成自绘矢量模板（16×16 圆环 + 圆点 / 16×16 方框 + 对勾）
+- 修掉**选中行文字变白看不清**：行选中不再走系统蓝底白字，改为浅底深字
+- 列表加载后**自动选中首行**并滚入视野，不再出现"圆点落在空行上、看不出选了谁"
+- 按钮获得焦点时不再出现系统虚线框
+
+**其它**
+
+- 打包链路修正：`build\make-release.ps1` 支持 `-Exe` 显式指定，找不到 exe 时会明确报错而不是静默打出错包
+- 发布包只含 `SaveSync.exe` + `README.md` + `LICENSE`（约 78 KB）；源码留在仓库 `src\`，想改自己 `git clone`
+- exe 版本资源修正为 `FileVersion 2.0.1.0` / `Copyright = SNCL-1.0`，不再出现本机路径字样
+
+### v2.0.0 —— 第一个正式版
+
+- 存档同步：逐对象取最高版本 / 指定母本两种策略，预演 → 落位 → 一键回滚
+- 存档体检与修复：**治「游戏里点保存没反应」**，自动搬出混进的 `saves.before-*`、合并重复 `vN`、修 ASAV 头
+- 键位迁移：`controls.ini`（v1.3.x）⇄ `bindings.ini`（amd-4.6.x / v1.2.x）语义互转
+- 导入导出：`.gtasaves` 整份存档包、`.gtakeys` 键位包
+- 任意目录识别：扫描 / 深度扫描 / 选目录三种方式，兼容其它 larp 启动器目录名
 
 ---
 
@@ -33,7 +71,7 @@
 - 两代构建的键位格式**根本不一样**（一个用 `MoveUp = W`，一个用 `sprint = SPACE`），换构建等于重新配一遍 60 多个键
 - 好不容易把存档搬过去，游戏里点「保存游戏」却什么都不发生 —— 不报错、不写盘、日志一个字都没有
 
-**SaveSync 把这三件事一次做完。** 一个双击就能跑的 exe，130 KB 的 PowerShell 单文件，不联网、不装运行库、不碰游戏本体。
+**SaveSync 把这三件事一次做完。** 一个双击就能跑的 exe（200 KB，内嵌 PowerShell 单文件），不联网、不装运行库、不碰游戏本体。
 
 > 只操作 `data\7952987A\saves` 和键位 ini。每次写入前自动整份备份，随时一键回滚。
 
@@ -91,8 +129,9 @@ larp 有一个不会告诉你的脾气：存档树只要有一处不合规，游
 
 ## 下载
 
-到 **[Releases](../../releases/latest)** 下 `SaveSync-v2.0.0-win-x64.zip`，解压双击 `SaveSync.exe`。
+到 **[Releases](../../releases/latest)** 下 `SaveSync-v2.0.1-win-x64.zip`，解压双击 `SaveSync.exe`。
 
+- 包内只有三样：`SaveSync.exe`（200,704 B）+ `README.md` + `LICENSE`，解压即用
 - 无需安装，无需管理员权限
 - 无需 PowerShell 7 —— 系统自带的 5.1 就能跑
 - 系统要求：Windows 10 / 11 x64
@@ -100,17 +139,19 @@ larp 有一个不会告诉你的脾气：存档树只要有一处不合规，游
 包里的 `SHA256SUMS.txt` 可用于校验：
 
 ```powershell
-Get-FileHash .\SaveSync-v2.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\SaveSync-v2.0.1-win-x64.zip -Algorithm SHA256
 ```
 
 ---
 
 ## 界面
 
+> 下图为 v2.0.1 的苹果白界面：顶栏 + 分段控件 + 主内容卡片三段式布局。
+
 <table>
   <tr>
-    <td><img src="docs/screenshot-saves.png" alt="存档同步"></td>
-    <td><img src="docs/screenshot-keys.png" alt="键位迁移"></td>
+    <td align="center"><img src="docs/screenshot-saves.png" alt="存档同步"></td>
+    <td align="center"><img src="docs/screenshot-keys.png" alt="键位迁移"></td>
   </tr>
   <tr>
     <td align="center"><b>存档同步</b><br>逐对象比版本，勾选目标，预演后落位</td>
@@ -118,7 +159,10 @@ Get-FileHash .\SaveSync-v2.0.0-win-x64.zip -Algorithm SHA256
   </tr>
 </table>
 
-<img src="docs/screenshot-io.png" alt="导入导出">
+<p align="center">
+  <img src="docs/screenshot-io.png" alt="导入导出">
+  <br><b>导入导出</b>　整份存档包 / 键位包，自带备份留底
+</p>
 
 ---
 
@@ -310,8 +354,8 @@ powershell -NoProfile -STA -ExecutionPolicy Bypass -File .\src\SaveSync.ps1
 | `src/SavePackScan.ps1` | 读取 `.gtasaves` 内的对象清单，用于导入前版本比对 |
 | `src/gui.xaml.ps1` | WPF 界面（白色现代简约主题） |
 | `src/gui.logic.ps1` | 界面事件绑定 |
-| `build/assemble.ps1` | 把 6 个模块内联成单文件 `build\SaveSync.ps1` |
-| `build/make-exe.ps1` | 用 [PS2EXE](https://www.powershellgallery.com/packages/ps2exe) 打包成 exe |
+| `build/assemble.ps1` | 把 6 个模块内联成单文件 `build\SaveSync.ps1`（本地构建用，未入库） |
+| `build/make-exe.ps1` | 用 [PS2EXE](https://www.powershellgallery.com/packages/ps2exe) 打包成 exe（本地构建用，未入库） |
 | `build/make-release.ps1` | 生成 `dist\SaveSync-v*-win-x64.zip` 与 `SHA256SUMS.txt` |
 | `tests/SaveSync_Test.ps1` | 端到端测试（造假目录，19 项断言：选源 / 备份 / 回滚 / 落位 / 修复 / 目录识别） |
 

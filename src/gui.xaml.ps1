@@ -6,24 +6,62 @@
 [xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SaveSync — GTA6 存档 · 键位工具" Height="760" Width="1080"
+        Title="SaveSync — GTA6 存档 · 键位工具" Height="768" Width="1100"
         MinHeight="640" MinWidth="980"
-        WindowStartupLocation="CenterScreen" Background="#FFFFFFFF"
-        FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True"
+        WindowStartupLocation="CenterScreen" Background="#FFF5F5F7"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
   <Window.Resources>
-    <SolidColorBrush x:Key="Ink" Color="#FF16181D"/>
-    <SolidColorBrush x:Key="Muted" Color="#FF6B7280"/>
-    <SolidColorBrush x:Key="Hair" Color="#FFE6E8EC"/>
-    <SolidColorBrush x:Key="Accent" Color="#FF111827"/>
-    <SolidColorBrush x:Key="Soft" Color="#FFF7F8FA"/>
+    <ResourceDictionary>
+    <SolidColorBrush x:Key="Ink" Color="#FF1D1D1F"/>
+    <SolidColorBrush x:Key="Muted" Color="#FF86868B"/>
+    <SolidColorBrush x:Key="Hair" Color="#FFECECEF"/>
+    <SolidColorBrush x:Key="Accent" Color="#FF0071E3"/>
+    <SolidColorBrush x:Key="Soft" Color="#FFF5F5F7"/>
+    <SolidColorBrush x:Key="Card" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Blue" Color="#FF0071E3"/>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="tb" Background="#FFD2D2D7" CornerRadius="3" Margin="3,2,3,2"/>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="tb" Property="Background" Value="#FFB0B0B8"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto"/>
+                <Setter Property="Height" Value="10"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
 
     <Style TargetType="TextBlock">
       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
       <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
     </Style>
     <Style x:Key="H1" TargetType="TextBlock">
-      <Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="21"/><Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
     </Style>
     <Style x:Key="Sub" TargetType="TextBlock">
@@ -37,28 +75,30 @@
     <Style TargetType="Button">
       <Setter Property="Background" Value="#FFFFFFFF"/>
       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
-      <Setter Property="BorderBrush" Value="#FFD5D9E0"/>
+      <Setter Property="BorderBrush" Value="#FFE2E2E6"/>
       <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="Padding" Value="16,7"/>
-      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Padding" Value="17,7"/>
+      <Setter Property="Margin" Value="0,0,9,0"/>
       <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="SnapsToDevicePixels" Value="True"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#FFF2F4F7"/>
-                <Setter TargetName="bd" Property="BorderBrush" Value="#FFBFC5CF"/>
+                <Setter TargetName="bd" Property="Background" Value="#FFF5F5F7"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="#FFD2D2D7"/>
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#FFE9ECF1"/>
+                <Setter TargetName="bd" Property="Background" Value="#FFEBEBEF"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -66,20 +106,20 @@
       </Setter>
     </Style>
     <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="#FF111827"/>
+      <Setter Property="Background" Value="#FF0071E3"/>
       <Setter Property="Foreground" Value="#FFFFFFFF"/>
-      <Setter Property="BorderBrush" Value="#FF111827"/>
+      <Setter Property="BorderBrush" Value="#FF0071E3"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
             <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF232B36"/></Trigger>
-              <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF000000"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF0077ED"/><Setter TargetName="bd" Property="BorderBrush" Value="#FF0077ED"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF0062C4"/><Setter TargetName="bd" Property="BorderBrush" Value="#FF0062C4"/></Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.4"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -88,25 +128,98 @@
     </Style>
 
     <Style TargetType="ComboBox">
-      <Setter Property="Height" Value="30"/><Setter Property="Padding" Value="8,2"/>
-      <Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="BorderBrush" Value="#FFD5D9E0"/>
+      <Setter Property="Height" Value="34"/><Setter Property="Padding" Value="12,2"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="BorderBrush" Value="#FFDFDFE4"/>
       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     </Style>
     <Style TargetType="CheckBox">
       <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     </Style>
     <Style TargetType="RadioButton">
       <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="VerticalAlignment" Value="Center"/>
       <Setter Property="Margin" Value="0,0,18,0"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     </Style>
 
+    <!-- 表格里用的紧凑勾选框：自绘模板，避开 Aero 缺省模板在 30px 行高里被裁切的问题 -->
+    <Style x:Key="GridCheck" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="SnapsToDevicePixels" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Width="16" Height="16" Background="Transparent">
+              <Border x:Name="box" CornerRadius="3" BorderThickness="1.4"
+                      BorderBrush="#FFC3C9D2" Background="#FFF5F5F7" SnapsToDevicePixels="True"/>
+              <Path x:Name="tick" Visibility="Collapsed"
+                    Data="M 3.2,8.4 L 6.6,11.6 L 12.8,4.4"
+                    Stroke="{StaticResource Blue}" StrokeThickness="2"
+                    StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                    StrokeLineJoin="Round"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Blue}"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="box" Property="BorderBrush" Value="#FF8A94A6"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="box" Property="Opacity" Value="0.45"/>
+                <Setter TargetName="tick" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- 表格里用的紧凑单选框 -->
+    <Style x:Key="GridRadio" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="SnapsToDevicePixels" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Width="16" Height="16" Background="Transparent">
+              <Ellipse x:Name="ring" StrokeThickness="1.4" Stroke="#FFC7C7CC" Fill="#FFFFFFFF"/>
+              <Ellipse x:Name="dot" Width="8" Height="8" Fill="{StaticResource Blue}" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="ring" Property="Stroke" Value="{StaticResource Blue}"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ring" Property="Stroke" Value="#FF8A94A6"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="ring" Property="Opacity" Value="0.45"/>
+                <Setter TargetName="dot" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style TargetType="DataGrid">
       <Setter Property="Background" Value="#FFFFFFFF"/>
       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
       <Setter Property="RowBackground" Value="#FFFFFFFF"/>
       <Setter Property="AlternatingRowBackground" Value="#FFFBFCFD"/>
       <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-      <Setter Property="HorizontalGridLinesBrush" Value="#FFEEF0F3"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="#FFF2F2F4"/>
       <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="HeadersVisibility" Value="Column"/>
@@ -114,54 +227,107 @@
       <Setter Property="IsReadOnly" Value="True"/>
       <Setter Property="CanUserAddRows" Value="False"/>
       <Setter Property="SelectionMode" Value="Single"/>
-      <Setter Property="RowHeight" Value="30"/>
-      <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="RowHeight" Value="32"/>
+      <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
     </Style>
     <Style TargetType="DataGridColumnHeader">
-      <Setter Property="Background" Value="#FFF7F8FA"/>
+      <Setter Property="Background" Value="#FFF7F7F9"/>
       <Setter Property="Foreground" Value="{StaticResource Muted}"/>
-      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="Padding" Value="12,8"/>
       <Setter Property="BorderThickness" Value="0,0,0,1"/>
       <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
-      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+    <Style TargetType="DataGridRow">
+      <Setter Property="Background" Value="#FFFFFFFF"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#FFF7F7F9"/>
+        </Trigger>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="#FFEAF3FE"/>
+          <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        </Trigger>
+      </Style.Triggers>
     </Style>
     <Style TargetType="DataGridCell">
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding" Value="10,0"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="Transparent"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="DataGridCell">
-            <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+            <Border x:Name="bd" Background="Transparent" Padding="{TemplateBinding Padding}"
+                    SnapsToDevicePixels="True">
               <ContentPresenter VerticalAlignment="Center"/>
             </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+          <Setter Property="Background" Value="Transparent"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style TargetType="TabControl">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TabControl">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+              </Grid.RowDefinitions>
+              <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Border Background="#FFF0F0F3" CornerRadius="9" Padding="2" Margin="0"
+                        HorizontalAlignment="Left" VerticalAlignment="Center">
+                  <TabPanel IsItemsHost="True" Margin="0"/>
+                </Border>
+              </Grid>
+              <Border Grid.Row="1" Background="#FFFFFFFF" BorderBrush="{StaticResource Hair}"
+                      BorderThickness="1" CornerRadius="12" Padding="20,18">
+                <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+              </Border>
+            </Grid>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
     </Style>
-
-    <Style TargetType="TabControl">
-      <Setter Property="Background" Value="#FFFFFFFF"/>
-      <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding" Value="0"/>
-    </Style>
     <Style TargetType="TabItem">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Normal"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="TabItem">
-            <Border x:Name="bd" Background="Transparent" Padding="18,9" Margin="0,0,4,0" CornerRadius="6">
-              <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+            <Border x:Name="bd" Background="Transparent" Padding="18,6" Margin="1,0"
+                    CornerRadius="7" SnapsToDevicePixels="True">
+              <ContentPresenter ContentSource="Header" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
+              <!-- 顺序要紧：IsSelected 放在后面，选中态优先级最高，避免悬停/移出把选中的白底刷回透明 -->
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#FFE7E7EC"/>
+              </Trigger>
               <Trigger Property="IsSelected" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#FFF2F4F7"/>
+                <Setter TargetName="bd" Property="Background" Value="#FFFFFFFF"/>
                 <Setter Property="Foreground" Value="{StaticResource Ink}"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
-              </Trigger>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#FFFAFBFC"/>
-              </Trigger>
-              <Trigger Property="IsSelected" Value="False">
-                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -170,13 +336,35 @@
     </Style>
 
     <Style TargetType="TextBox">
-      <Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="BorderBrush" Value="#FFD5D9E0"/>
-      <Setter Property="Padding" Value="8,6"/><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="BorderBrush" Value="#FFDFDFE4"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="9,6"/><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Blue}"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="#FFC8C8CE"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
     <Style TargetType="ListBox">
       <Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Padding" Value="6,4"/>
     </Style>
+      </ResourceDictionary>
   </Window.Resources>
 
   <Grid>
@@ -187,27 +375,27 @@
     </Grid.RowDefinitions>
 
     <!-- 顶栏 -->
-    <Border Grid.Row="0" Background="#FFFFFFFF" BorderBrush="{StaticResource Hair}" BorderThickness="0,0,0,1" Padding="24,18,24,14">
+    <Border Grid.Row="0" Background="#FFFFFFFF" BorderBrush="{StaticResource Hair}" BorderThickness="0,0,0,1" Padding="28,18,28,16">
       <DockPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
           <TextBlock Text="SaveSync" Style="{StaticResource H1}"/>
-          <TextBlock Text="GTA6 · larp 存档与键位工具" Style="{StaticResource Sub}" VerticalAlignment="Bottom" Margin="10,0,0,3"/>
+          <TextBlock Text="GTA6 · larp 存档与键位工具" Style="{StaticResource Sub}" VerticalAlignment="Bottom" Margin="11,0,0,4"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
-          <TextBlock Text="扫描" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-          <ComboBox x:Name="RootBox" Width="84" IsEditable="True" ToolTip="选盘符，或直接输入任意根目录"/>
-          <Button x:Name="BtnScan" Content="扫描" Margin="8,0,0,0" ToolTip="只扫这一层"/>
-          <Button x:Name="BtnScanDeep" Content="深度扫描" Margin="6,0,0,0" ToolTip="任意层级找所有带 data\7952987A 的目录（最多 4 层）"/>
-          <Button x:Name="BtnPickDir" Content="选目录…" Margin="6,0,0,0" ToolTip="手动指定一个游戏根目录"/>
+          <TextBlock Text="扫描" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+          <ComboBox x:Name="RootBox" Width="92" IsEditable="True" ToolTip="选盘符，或直接输入任意根目录"/>
+          <Button x:Name="BtnScan" Content="扫描" Margin="9,0,0,0" ToolTip="只扫这一层"/>
+          <Button x:Name="BtnScanDeep" Content="深度扫描" Margin="7,0,0,0" ToolTip="任意层级找所有带 data\7952987A 的目录（最多 4 层）"/>
+          <Button x:Name="BtnPickDir" Content="选目录…" Margin="7,0,0,0" ToolTip="手动指定一个游戏根目录"/>
         </StackPanel>
       </DockPanel>
     </Border>
 
     <!-- 主体 -->
-    <TabControl Grid.Row="1" x:Name="Tabs" Margin="24,12,24,0">
+    <TabControl Grid.Row="1" x:Name="Tabs" Margin="26,16,26,0">
       <!-- ============ 存档同步 ============ -->
       <TabItem Header="存档同步">
-        <Grid Margin="0,10,0,0">
+        <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="170"/>
@@ -226,12 +414,12 @@
             <DataGrid.Columns>
               <DataGridTemplateColumn Header="母本" Width="52">
                 <DataGridTemplateColumn.CellTemplate>
-                  <DataTemplate><RadioButton GroupName="src" IsChecked="{Binding IsSource, Mode=TwoWay}" HorizontalAlignment="Center" Margin="0"/></DataTemplate>
+                  <DataTemplate><RadioButton Style="{StaticResource GridRadio}" GroupName="src" IsChecked="{Binding IsSource, Mode=TwoWay}"/></DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
               </DataGridTemplateColumn>
               <DataGridTemplateColumn Header="参与" Width="52">
                 <DataGridTemplateColumn.CellTemplate>
-                  <DataTemplate><CheckBox IsChecked="{Binding IsTarget, Mode=TwoWay}" HorizontalAlignment="Center"/></DataTemplate>
+                  <DataTemplate><CheckBox Style="{StaticResource GridCheck}" IsChecked="{Binding IsTarget, Mode=TwoWay}"/></DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
               </DataGridTemplateColumn>
               <DataGridTextColumn Header="目录" Binding="{Binding Name}" Width="180"/>
@@ -269,7 +457,7 @@
 
       <!-- ============ 键位迁移 ============ -->
       <TabItem Header="键位迁移">
-        <Grid Margin="0,10,0,0">
+        <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/><RowDefinition Height="200"/>
@@ -289,7 +477,7 @@
                 <DataGrid.Columns>
                   <DataGridTemplateColumn Header="来源" Width="46">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><RadioButton GroupName="keysrc" IsChecked="{Binding IsSource, Mode=TwoWay}" HorizontalAlignment="Center" Margin="0"/></DataTemplate>
+                      <DataTemplate><RadioButton Style="{StaticResource GridRadio}" GroupName="keysrc" IsChecked="{Binding IsSource, Mode=TwoWay}"/></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                   </DataGridTemplateColumn>
                   <DataGridTextColumn Header="目录" Binding="{Binding Name}" Width="142"/>
@@ -301,7 +489,7 @@
             </DockPanel>
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,18,14,0">
-              <TextBlock Text="→" FontSize="22" Foreground="#FF9AA3AF" HorizontalAlignment="Center"/>
+              <TextBlock Text="→" FontSize="22" Foreground="#FFB9B9C0" HorizontalAlignment="Center"/>
             </StackPanel>
 
             <DockPanel Grid.Column="2">
@@ -310,7 +498,7 @@
                 <DataGrid.Columns>
                   <DataGridTemplateColumn Header="写入" Width="52">
                     <DataGridTemplateColumn.CellTemplate>
-                      <DataTemplate><CheckBox IsChecked="{Binding IsTarget, Mode=TwoWay}" HorizontalAlignment="Center"/></DataTemplate>
+                      <DataTemplate><CheckBox Style="{StaticResource GridCheck}" IsChecked="{Binding IsTarget, Mode=TwoWay}"/></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                   </DataGridTemplateColumn>
                   <DataGridTextColumn Header="目录" Binding="{Binding Name}" Width="142"/>
@@ -342,14 +530,14 @@
 
       <!-- ============ 导入导出 ============ -->
       <TabItem Header="导入导出">
-        <Grid Margin="0,10,0,0">
+        <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
           </Grid.RowDefinitions>
 
           <!-- 存档包 -->
-          <Border Grid.Row="0" Background="{StaticResource Soft}" BorderBrush="{StaticResource Hair}" BorderThickness="1"
-                  CornerRadius="10" Padding="18,16" Margin="0,0,0,14">
+          <Border Grid.Row="0" Background="{StaticResource Card}" BorderBrush="{StaticResource Hair}" BorderThickness="1"
+                  CornerRadius="14" Padding="20,17" Margin="0,0,0,14">
             <Grid>
               <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
               <TextBlock Grid.Row="0" Text="存档包  (.gtasaves)" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
@@ -365,8 +553,8 @@
           </Border>
 
           <!-- 键位包 -->
-          <Border Grid.Row="1" Background="{StaticResource Soft}" BorderBrush="{StaticResource Hair}" BorderThickness="1"
-                  CornerRadius="10" Padding="18,16" Margin="0,0,0,14">
+          <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Hair}" BorderThickness="1"
+                  CornerRadius="14" Padding="20,17" Margin="0,0,0,14">
             <Grid>
               <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
               <TextBlock Grid.Row="0" Text="键位包  (.gtakeys)" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
@@ -390,11 +578,11 @@
     </TabControl>
 
     <!-- 状态栏 -->
-    <Border Grid.Row="2" Background="#FFFFFFFF" BorderBrush="{StaticResource Hair}" BorderThickness="0,1,0,0" Padding="24,10">
+    <Border Grid.Row="2" Background="#FFFFFFFF" BorderBrush="{StaticResource Hair}" BorderThickness="0,1,0,0" Padding="28,11">
       <DockPanel>
         <TextBlock x:Name="StatusText" Style="{StaticResource Sub}" Text="就绪"/>
         <ProgressBar x:Name="Bar" DockPanel.Dock="Right" Width="180" Height="4" VerticalAlignment="Center"
-                     Background="Transparent" Foreground="#FF111827" BorderThickness="0" Visibility="Collapsed"/>
+                     Background="Transparent" Foreground="{StaticResource Blue}" BorderThickness="0" Visibility="Collapsed"/>
       </DockPanel>
     </Border>
   </Grid>

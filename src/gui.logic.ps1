@@ -38,7 +38,6 @@ function Add-Log([string]$msg) {
     $line = "$(Get-Date -Format 'HH:mm:ss')  $msg"
     [void]$LogBox.Items.Insert(0, $line)
     while ($LogBox.Items.Count -gt 500) { $LogBox.Items.RemoveAt($LogBox.Items.Count - 1) }
-    try { Add-Content -LiteralPath (Join-Path $env:TEMP 'savesync-gui.log') -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue } catch { }
 }
 function Set-Status([string]$t) { $StatusText.Text = $t }
 function Show-Err([string]$t) {
@@ -65,6 +64,17 @@ function Get-KeyRowFor([string]$dir) {
 
 function Get-RowByName([string]$name) { $script:Rows | Where-Object { $_.Name -eq $name } | Select-Object -First 1 }
 function Get-SourceRow { $script:Rows | Where-Object { $_.IsSource } | Select-Object -First 1 }
+
+# 数据刷新后自动选中第一行，方便直接按「打开存档目录」等按钮
+function Select-FirstRow([System.Windows.Controls.DataGrid]$grid) {
+    if (-not $grid) { return }
+    try {
+        if ($grid.Items.Count -gt 0) {
+            $grid.SelectedIndex = 0
+            $grid.ScrollIntoView($grid.Items[0])
+        }
+    } catch { }
+}
 function Get-Participants { @($script:Rows | Where-Object { $_.IsTarget } | ForEach-Object { $_.Dir }) }
 function Get-Mode { if ($RbSingle.IsChecked) { 'Single' } else { 'Longest' } }
 function Get-KeySrcRow { $script:KeySrcRows | Where-Object { $_.IsSource } | Select-Object -First 1 }
@@ -97,6 +107,7 @@ function Refresh-Diff {
         }
     }
     $ResultTitle.Text = "策略 $(Get-Mode)：需写入 $need 项"
+    Select-FirstRow $GridDiff
 }
 
 # ---------------------------------------------------------------------------
@@ -130,6 +141,7 @@ function Refresh-KeyDiff {
     }
     Add-Log "键位对比：$($src.Name) → $($dsts.Count) 个目标，$n 处不同"
     Set-Status "键位对比完成，$n 处不同"
+    Select-FirstRow $GridKeyDiff
 }
 
 # ---------------------------------------------------------------------------
@@ -196,6 +208,10 @@ function Set-DirList([string[]]$dirs, [string]$label) {
         [void]$KeyPackSrcBox.Items.Add($row.Name)
     }
     if ($PackSrcBox.Items.Count) { $PackSrcBox.SelectedIndex = 0; $KeyPackSrcBox.SelectedIndex = 0 }
+
+    Select-FirstRow $GridDirs
+    Select-FirstRow $GridKeySrc
+    Select-FirstRow $GridKeyDst
 
     Set-Status "$label — $($script:Rows.Count) 个游戏目录"
     if ($script:Rows.Count -eq 0) {
