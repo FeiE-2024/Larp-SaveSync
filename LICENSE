@@ -1,0 +1,261 @@
+SaveSync Non-Commercial License (SNCL) v1.0
+SaveSync 非商业许可证 v1.0
+
+Copyright (c) 2026 SaveSync contributors. All rights reserved.
+版权所有 (c) 2026 SaveSync contributors。保留所有权利。
+
+
+====================================================================
+PREAMBLE / 序言
+====================================================================
+
+This license governs the use of SaveSync (the "Software"), including its
+source code, compiled binaries, assets, documentation and any derivative
+works.
+
+本许可证适用于 SaveSync（下称「本软件」），包括其源代码、编译产物、素材、
+文档以及任何衍生作品。
+
+The Software is distributed free of charge for personal and other
+non-commercial purposes only. Commercial use requires a separate written
+license from the copyright holder.
+
+本软件仅以非商业用途免费分发。任何商业用途均须事先获得版权所有者的书面
+授权。
+
+
+====================================================================
+1. DEFINITIONS / 定义
+====================================================================
+
+1.1 "Software" means SaveSync and all accompanying files distributed
+    under this license.
+
+    「本软件」指 SaveSync 以及在本许可证下分发的全部附带文件。
+
+1.2 "Commercial Use" means any use that is primarily intended for or
+    directed toward commercial advantage or monetary compensation,
+    including without limitation:
+
+    「商业用途」指任何以商业利益或金钱报酬为主要目的或主要指向的行为，
+    包括但不限于：
+
+    (a) selling, renting, leasing, sublicensing or otherwise charging for
+        the Software or access to it;
+        销售、出租、分租、再许可本软件，或就本软件或其访问权限收费；
+
+    (b) bundling the Software into a paid product, paid service, paid
+        subscription or paid support offering;
+        将本软件打包进付费产品、付费服务、付费订阅或付费支持方案；
+
+    (c) using the Software in the operation of a business, in a commercial
+        environment, or in the delivery of services to third parties for
+        a fee;
+        在企业经营、商业环境中使用本软件，或以此向第三方提供有偿服务；
+
+    (d) using the Software to provide hosting, SaaS, remote-access or
+        managed services to third parties, whether charged or
+        ad-supported;
+        以本软件向第三方提供托管、SaaS、远程访问或代管服务，无论是否收费
+        或是否靠广告获利；
+
+    (e) distributing the Software on media, in bundles, or through
+        channels for which any payment is required;
+        通过任何需要付费的介质、打包组合或渠道分发本软件；
+
+    (f) pre-installing the Software on hardware or systems sold or leased
+        to others.
+        将本软件预装于出售或出租给他人的硬件或系统上。
+
+1.3 "Non-Commercial Use" means use for personal purposes, private study,
+    research, evaluation, hobby, or use by a registered non-profit
+    organization solely for its non-profit purposes.
+
+    「非商业用途」指个人使用、私人学习、研究、评测、兴趣用途，或注册非营利
+    组织仅为其非营利宗旨而进行的使用。
+
+1.4 "Copyright Holder" means the copyright owner named above.
+
+    「版权所有者」指上文所载的版权人。
+
+
+====================================================================
+2. GRANT OF NON-COMMERCIAL RIGHTS / 非商业权利的授予
+====================================================================
+
+Subject to the terms of this license, the Copyright Holder grants you a
+worldwide, royalty-free, non-exclusive, non-transferable license to:
+
+在遵守本许可证条款的前提下，版权所有者授予你一项全球范围、免版税、非独占、
+不可转让的许可，允许你：
+
+(a) use the Software for Non-Commercial Use;
+    为非商业用途使用本软件；
+
+(b) copy, reproduce and distribute the Software for Non-Commercial Use,
+    provided that this license file is included unmodified and all
+    copyright notices are retained;
+    为非商业用途复制、复制分发本软件，但须原样附带本许可证文件并保留全部
+    版权声明；
+
+(c) modify the Software and create derivative works for Non-Commercial
+    Use;
+    修改本软件并创作衍生作品，仅限非商业用途；
+
+(d) read, study and learn from the source code;
+    阅读、研究并学习源代码。
+
+No other rights are granted. All rights not expressly granted are
+reserved by the Copyright Holder.
+
+未明确授予的权利一律保留。
+
+
+====================================================================
+3. CONDITIONS / 条件
+====================================================================
+
+3.1 Attribution. Any redistribution, in source or binary form, must
+    retain the copyright notice, this license text, and a reference to
+    the original project.
+
+    署名。任何形式的再分发（无论源码或二进制）均须保留版权声明、本许可证
+    全文，以及指向原项目的引用。
+
+3.2 No Commercial Use. You may not exercise any right granted in
+    Section 2 for Commercial Use. Commercial licensing is available only
+    by separate written agreement with the Copyright Holder.
+
+    禁止商用。你不得为商业用途行使第 2 条授予的任何权利。商业授权须与版权
+    所有者另行签订书面协议。
+
+3.3 No Sublicensing for Commercial Purposes. You may not grant third
+    parties any right that would permit them to make Commercial Use of
+    the Software.
+
+    不得为商业目的再许可。你不得向第三方授予任何使其能够对本软件进行商业
+    用途的权利。
+
+3.4 No Trademark Rights. This license does not grant any right to use the
+    names, logos or trademarks of the project or the Copyright Holder,
+    except as required for truthful, descriptive attribution.
+
+    无商标权。除为如实描述来源所必需外，本许可证不授予使用项目或版权所有者
+    名称、标识、商标的任何权利。
+
+3.5 Modifications. Modified versions must be clearly marked as modified
+    and must not be presented as the original Software. Modified versions
+    remain subject to this license.
+
+    修改。修改版本须明确标注为已修改，且不得冒充原版本软件。修改版本仍受本
+    许可证约束。
+
+3.6 No Additional Restrictions. You may not impose additional terms that
+    conflict with this license.
+
+    不得附加限制。你不得施加与本许可证相冲突的附加条款。
+
+
+====================================================================
+4. COMMERCIAL LICENSING / 商业授权
+====================================================================
+
+If you wish to make Commercial Use of the Software, you must obtain a
+separate written commercial license from the Copyright Holder. Requests
+may be directed to the project's repository issue tracker or the contact
+address published there.
+
+如你希望对本软件进行商业用途，须向版权所有者取得单独的书面商业授权。可通过
+项目仓库的 issue 区或仓库中公布的联络方式提出申请。
+
+
+====================================================================
+5. TERMINATION / 终止
+====================================================================
+
+5.1 This license terminates automatically, without notice, if you breach
+    any of its terms.
+
+    你若违反本许可证任何条款，本许可证即自动终止，无需另行通知。
+
+5.2 Upon termination you must cease all use, reproduction, distribution
+    and modification of the Software, and destroy or delete all copies
+    in your possession or control.
+
+    终止后，你必须停止对本软件的一切使用、复制、分发与修改，并销毁或删除你
+    持有或控制的全部副本。
+
+5.3 Termination does not affect the validity of any commercial license
+    separately granted by the Copyright Holder.
+
+    终止不影响版权所有者另行授予的商业授权的效力。
+
+
+====================================================================
+6. DISCLAIMER OF WARRANTY / 免责声明
+====================================================================
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+本软件按「现状」提供，不附带任何明示或默示的保证，包括但不限于对适销性、
+特定用途适用性、权利完整性及不侵权的保证。在任何情况下，版权所有者均不对
+因本软件或本软件的使用或其他处置而产生的任何索赔、损害或其他责任负责，无论
+其基于合同、侵权或其他事由。
+
+The Software manipulates game save files. Always keep independent backups.
+The Copyright Holder is not responsible for lost, corrupted or otherwise
+damaged save data.
+
+本软件会操作游戏存档文件。请始终保留独立备份。版权所有者不对存档丢失、损坏
+或其他损害承担责任。
+
+
+====================================================================
+7. LIMITATION OF LIABILITY / 责任限制
+====================================================================
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER'S
+TOTAL AGGREGATE LIABILITY UNDER THIS LICENSE SHALL NOT EXCEED THE AMOUNT
+YOU ACTUALLY PAID FOR THE SOFTWARE, WHICH FOR NON-COMMERCIAL USE IS ZERO.
+
+在适用法律允许的最大范围内，版权所有者依本许可证承担的全部责任总额不超过你
+为本软件实际支付的金额；就非商业用途而言，该金额为零。
+
+
+====================================================================
+8. GENERAL / 一般条款
+====================================================================
+
+8.1 Severability. If any provision of this license is held invalid or
+    unenforceable, the remaining provisions remain in full force.
+
+    可分割性。本许可证任何条款被认定无效或不可执行时，其余条款继续完全有效。
+
+8.2 No Waiver. Failure to enforce any provision is not a waiver of the
+    right to enforce it later.
+
+    不弃权。未行使任何条款的权利不构成对该权利的放弃。
+
+8.3 Governing Terms. Where the Chinese and English texts differ, the
+    English text controls for interpretation, and the Chinese text is
+    provided for convenience.
+
+    文本效力。中英文文本如有歧义，以英文文本为准；中文文本仅为便利而提供。
+
+
+====================================================================
+
+SPDX identifier: LicenseRef-SNCL-1.0
+Not an OSI-approved license. For commercial use, contact the Copyright
+Holder.
+
+SPDX 标识：LicenseRef-SNCL-1.0
+本许可证未经 OSI 认证。商业用途请联系版权所有者。
+
+====================================================================
